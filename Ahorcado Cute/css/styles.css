@@ -1,0 +1,183 @@
+/* ===========================
+   GENERAL
+=========================== */
+* { box-sizing: border-box; }
+
+body {
+  background: linear-gradient(135deg, #a3e9ff, #b4ffd8);
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+h1.titulo-juego {
+  font-size: 2.3rem;
+  color: #0d5c6d;
+  text-shadow: 2px 2px rgba(255,255,255,0.8);
+  margin-bottom: 5px;
+}
+
+/* ===========================
+   CONFIG PANEL
+=========================== */
+#config-panel {
+  margin: 15px 0 10px 0;
+}
+
+#mode-select, #category-select {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  border-radius: 12px;
+  border: 2px solid #0d5c6d;
+  background: #e9fffb;
+  color: #0d3b3d;
+  outline: none;
+  transition: 0.3s;
+}
+
+#mode-select:hover, #category-select:hover { background: #d9fff8; }
+#category-select option { text-transform: capitalize; }
+
+/* ===========================
+   HUD
+=========================== */
+#hud {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #064248;
+  text-shadow: 0 0 4px rgba(255,255,255,0.9), 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* ===========================
+   GAME WRAPPER
+=========================== */
+#game-wrapper {
+  position: relative;
+  width: 200px;
+  height: 280px;
+  margin: 18px auto;
+  background: #ffffffaa;
+  border-radius: 15px;
+  box-shadow: 0 0 12px rgba(120,220,200,0.8);
+}
+
+/* Canvas */
+#hangman-base, #hangman-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Botón siguiente palabra */
+#boton-next {
+  position: absolute;
+  top: 100px;   /* se mantiene en su lugar */
+  left: 220px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #52d35d, #0c882b);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #0c090b;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+#boton-next:hover { transform: scale(1.1); box-shadow: 0 0 20px #ffc4f0; }
+
+/* Botón pista */
+#btn-pista {
+  position: absolute;
+  top: 180px;  /* mantiene su posición */
+  left: 210px;
+  width: 50px;
+  height: 50px;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffd700, #ffb800);
+  border: 2px solid #d9a400;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b38b00;
+}
+
+#btn-pista:hover { transform: translateY(-3px); box-shadow: 0 5px 0 #b38b00; }
+#btn-pista:active { transform: translateY(2px); box-shadow: none; }
+
+/* Palabra oculta */
+#palabra {
+  margin-top: 12px;
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #053d44;
+  user-select: none;
+  letter-spacing: 6px;
+}
+
+/* Teclado */
+#keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 380px;
+  margin: 20px auto;
+}
+
+button.key {
+  background:#f07fc4;
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(150,240,255,0.6), inset 0 0 6px rgba(255,255,255,0.4);
+  transition: all 0.25s ease;
+}
+
+button.key:hover { transform: scale(1.07); }
+button.key.correcta { background: #06b954; color: #040706; }
+button.key.incorrecta { background: #e41650; color: #1b0409; }
+
+/* Logo */
+#logo-mini {
+  position: absolute;
+  top: 20px;
+  left: 420px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background:#FFE066;
+  padding: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+  z-index: 9999;
+}
+
+/* ===========================
+   MEDIA QUERIES RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  #game-wrapper { width: 150px; height: 210px; }
+  #boton-next { top: 100px; left: 180px; font-size: 0.9rem; }
+  #btn-pista { top: 180px; left: 180px; width: 40px; height: 40px; font-size: 1rem; }
+  #logo-mini { width: 60px; height: 60px; top: 10px; left: 10px; }
+  h1.titulo-juego { font-size: 1.8rem; }
+}
+
+@media (max-width: 480px) {
+  #game-wrapper { width: 120px; height: 170px; }
+  #boton-next { top: 60px; left: 140px; font-size: 0.8rem; }
+  #btn-pista { top: 120px; left: 150px; width: 35px; height: 35px; font-size: 0.9rem; }
+  #logo-mini { width: 50px; height: 50px; top: 8px; left: 8px; }
+  h1.titulo-juego { font-size: 1.5rem; }
+}
